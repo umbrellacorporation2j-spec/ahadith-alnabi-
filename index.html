@@ -286,6 +286,23 @@ mark{background:#ffe14d;color:#2a2000;border-radius:4px;padding:0 2px}
 
 /* بوابة الدخول الإلزامية وأيقونات SVG */
 .auth-gate{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 90% at 50% 0%,#12896a 0%,#0a4a39 48%,#04160f 100%);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto;transition:opacity .45s,visibility .45s}.auth-gate.hidden{opacity:0;visibility:hidden;pointer-events:none}.auth-gate-inner{width:min(100%,430px);text-align:center}.auth-mark{width:92px;height:92px;border-radius:30px;display:grid;place-items:center;margin:0 auto 18px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);box-shadow:0 16px 35px rgba(0,0,0,.25);color:#f0cf78}.auth-mark svg{width:58px;height:58px}.auth-gate h1{font-size:29px;margin:0 0 8px}.auth-gate p{line-height:1.9;opacity:.85;margin:0 auto 24px;max-width:340px}.auth-gate-actions{display:grid;gap:11px}.auth-gate .pill{width:100%;height:54px;justify-content:center;font-size:16px}.auth-gate .google-auth{background:#fff;color:#202124}.auth-gate .email-auth{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3)}.auth-gate small{display:block;margin-top:18px;opacity:.65}.email-choice{text-align:center}.email-choice .auth-choice{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:18px;padding:15px;background:var(--surf);color:var(--ink);margin:10px 0;font:inherit;text-align:right;cursor:pointer}.auth-choice svg{width:26px;height:26px;color:var(--pri);flex:none}.email-choice .auth-choice small{display:block;color:var(--mut);margin-top:2px}.icon-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;padding:12px}.icon-grid button{height:48px;border:0;border-radius:14px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);display:grid;place-items:center;cursor:pointer}.icon-grid button svg{width:27px;height:27px}.icon-grid button.on{outline:2px solid var(--pri);background:color-mix(in srgb,var(--pri) 15%,transparent)}.icon-more{width:100%;margin-top:10px}.account-avatar svg,.avatar-btn svg{width:32px;height:32px}.account-avatar svg{width:48px;height:48px}.avatar-btn{color:var(--pri)}
+
+/* إصلاح التفاعل والأحجام على الشاشات الطويلة */
+.auth-gate .pill{display:flex;align-items:center;gap:10px;overflow:hidden;white-space:normal}
+.auth-gate .pill svg{width:25px!important;height:25px!important;min-width:25px;max-width:25px;flex:none;display:block}
+#emailSheet,#iconSheet{z-index:120}
+#emailSheet .sh2,#iconSheet .sh2{position:relative;z-index:2}
+#accountSheet .pill{min-height:46px;font-size:14px}
+#accountSheet .icon-more{height:50px;width:100%;justify-content:center;gap:8px}
+#accountSheet .icon-more svg{width:22px;height:22px;flex:none}
+#accountSheet .profile-actions .pill{height:48px;padding:10px 8px}
+#accountSheet h4{margin-top:16px}
+
+/* أزرار الحساب: ربط واضح وقابل للنقر بعد كل إعادة رسم */
+#accountSheet .icon-more,#accountSheet .profile-actions .pill,#accountSheet #logoutProfile,#accountSheet #deleteProfile{position:relative;z-index:8;pointer-events:auto;touch-action:manipulation}
+#iconSheet{pointer-events:auto}
+.sheet button{touch-action:manipulation}
+.sheet .pill.big{min-height:46px;padding:10px 14px;font-size:14px}
 </style>
 </head>
 <body>
@@ -818,7 +835,8 @@ function renderAccount(){const u=auth.currentUser,p=progress(),name=state.name||
 function esc(x){return String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function persist(show=false){saveLocal();const u=auth.currentUser;if(!u)return;try{await setDoc(doc(db,'users',u.uid),{displayName:state.name||u.displayName||'قارئ كريم',avatar:state.avatar,goal:+state.goal||1,quranProgress:progress(),updatedAt:serverTimestamp()},{merge:true});if(show)toast('تم حفظ التخصيص ومزامنته ✓')}catch(e){if(show)toast('حُفظ محلياً وستتم المزامنة لاحقاً')}}
 async function removeAccount(){if(!confirm('سيتم حذف حسابك وبيانات التخصيص نهائياً. هل تريد المتابعة؟'))return;const u=auth.currentUser;try{await deleteDoc(doc(db,'users',u.uid));await deleteUser(u);localStorage.removeItem(localKey);location.reload()}catch(e){toast('لأسباب أمنية، سجّل الدخول مجدداً ثم أعد محاولة الحذف')}}
-$('gateGoogle').onclick=googleLogin;$('gateEmail').onclick=openEmail;$('accountBtn').onclick=()=>{renderAccount();sheet('accountSheet')};onAuthStateChanged(auth,async u=>{if(u){try{const snap=await getDoc(doc(db,'users',u.uid));if(snap.exists())Object.assign(state,snap.data())}catch(e){}saveLocal();$('authGate').classList.add('hidden');renderAccount()}else{$('authGate').classList.remove('hidden')}});window.addEventListener('online',()=>{if(auth.currentUser)persist(false)});window.addEventListener('beforeunload',()=>{if(auth.currentUser)persist(false)});
+$('gateGoogle').onclick=googleLogin;$('gateEmail').onclick=openEmail;$('accountBtn').onclick=()=>{renderAccount();sheet('accountSheet')};
+document.addEventListener('click',e=>{const open=e.target.closest('#openIcons');if(open){e.preventDefault();e.stopPropagation();renderIcons('allIcons');requestAnimationFrame(()=>sheet('iconSheet'));return}const save=e.target.closest('#saveProfile');if(save){e.preventDefault();persist(true);return}const sync=e.target.closest('#syncProfile');if(sync){e.preventDefault();persist(true);return}const logout=e.target.closest('#logoutProfile');if(logout){e.preventDefault();signOut(auth);return}const del=e.target.closest('#deleteProfile');if(del){e.preventDefault();removeAccount();return}});onAuthStateChanged(auth,async u=>{if(u){try{const snap=await getDoc(doc(db,'users',u.uid));if(snap.exists())Object.assign(state,snap.data())}catch(e){}saveLocal();$('authGate').classList.add('hidden');renderAccount()}else{$('authGate').classList.remove('hidden')}});window.addEventListener('online',()=>{if(auth.currentUser)persist(false)});window.addEventListener('beforeunload',()=>{if(auth.currentUser)persist(false)});
 </script>
 </body>
 </html>
