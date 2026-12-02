@@ -1,9 +1,36 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    function validKeys() {
+      return request.resource.data.keys().hasOnly(
+        ['uid', 'favs', 'qbm', 'afav', 'cfg', 'lq', 'qprog', 'khm', 'kc', 'ts', 'updatedAt']);
     }
+    function validData() {
+      let d = request.resource.data;
+      return d.uid == request.auth.uid
+        && d.favs is list && d.favs.size() <= 500
+        && d.qbm is list && d.qbm.size() <= 2000
+        && d.afav is list && d.afav.size() <= 300
+        && d.cfg is map
+        && d.khm is list && d.khm.size() <= 114
+        && d.kc is number && d.kc >= 0
+        && d.lq is number && d.lq >= 0 && d.lq <= 114
+        && d.ts is number
+        && d.updatedAt == request.time
+        && (!('qprog' in d) || d.qprog is map);
+    }
+
+    // كل مستخدم يقرأ ويكتب ويحذف مستنده فقط
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validKeys() && validData();
+    }
+
+    // أي مسار آخر ممنوع
     match /{document=**} {
       allow read, write: if false;
     }
