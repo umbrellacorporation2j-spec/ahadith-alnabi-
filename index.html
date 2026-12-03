@@ -316,6 +316,49 @@ mark{background:#ffe14d;color:#2a2000;border-radius:4px;padding:0 2px}
 .gate .fld{text-align:right}.gate .fld span{color:#e8f3ee}
 .gate .fld input{background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.4);color:#fff}.gate .fld input:focus{border-color:#e8cd85}
 .toast{z-index:80}
+
+@keyframes studioRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}@keyframes studioFade{from{opacity:0}to{opacity:1}}
+/* إضافات المزيد والاستوديو */
+nav .ind{width:calc((100% - 12px)/4)}
+.more-hero{margin:8px 16px 18px;padding:20px;border-radius:26px;background:linear-gradient(135deg,#173c30,#28654b 65%,#b28b3e);color:#fff;box-shadow:var(--sh)}
+.more-hero h2{margin:0 0 6px;font-size:23px}.more-hero p{margin:0;opacity:.85;font-size:13px}
+.more-card{margin:10px 16px;padding:16px;border-radius:22px;background:var(--surf);box-shadow:var(--sh);display:flex;align-items:center;gap:14px;text-align:right;width:calc(100% - 32px);border:0;color:var(--ink);cursor:pointer}
+.more-card .mi{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#d7bd7a,#98712b);color:#fff;flex:none}
+.more-card .mi svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.8}
+.more-card b{display:block;font-size:17px}.more-card small{display:block;color:var(--mut);margin-top:4px;font-size:12px}
+.project-row{margin:10px 16px;padding:12px;border-radius:18px;background:var(--surf);display:flex;align-items:center;gap:12px}
+.project-thumb{width:64px;height:64px;border-radius:14px;background:#17251f;display:grid;place-items:center;color:#d8bd77;overflow:hidden}
+.project-thumb video{width:100%;height:100%;object-fit:cover}
+.project-row .prmeta{flex:1;min-width:0}.project-row b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.project-row small{color:var(--mut)}
+.studio-screen{position:fixed;inset:0;z-index:75;background:var(--bg);transform:translateY(105%);transition:transform .55s var(--e);display:flex;flex-direction:column;overflow:hidden}
+.studio-screen.on{transform:none}
+.studio-head{height:60px;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 6px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);flex:none}
+.studio-head b{flex:1;text-align:center}.studio-head button{border:0;background:transparent;color:var(--pri);font:700 15px Tajawal}
+.studio-body{overflow:auto;padding:14px 14px calc(24px + env(safe-area-inset-bottom,0px));flex:1}
+.studio-preview{position:relative;background:#090b0a;border-radius:22px;overflow:hidden;min-height:210px;display:grid;place-items:center;box-shadow:var(--sh)}
+.studio-preview video{display:block;max-width:100%;max-height:48vh;width:100%;object-fit:contain}
+.studio-preview canvas{display:none}
+.studio-asset{position:absolute;max-width:34%;max-height:34%;object-fit:contain;right:8%;top:8%;filter:drop-shadow(0 4px 12px #0008);pointer-events:none}.studio-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;padding:12%;text-align:center;color:#fff;font-family:Amiri,serif;font-size:26px;text-shadow:0 2px 12px #000;white-space:pre-wrap;overflow:hidden}
+.studio-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.studio-tool{border:1px solid var(--line);border-radius:15px;padding:12px 5px;background:var(--surf);color:var(--ink);font:700 12px Tajawal;display:grid;gap:6px;place-items:center}
+.studio-tool svg{width:22px;height:22px;stroke:var(--pri);fill:none;stroke-width:1.8}
+.studio-field{margin:10px 0;padding:12px;border-radius:16px;background:var(--surf)}
+.studio-field label{display:block;font-size:13px;color:var(--mut);margin-bottom:8px}
+.studio-field input,.studio-field select,.studio-field textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);padding:11px;font:14px Tajawal}
+.studio-actions{display:flex;gap:8px;margin-top:14px}.studio-actions button{flex:1}
+.studio-gold{background:linear-gradient(135deg,#e7d49b,#b68a38)!important;color:#30230a!important}
+.studio-status{font-size:12px;color:var(--mut);text-align:center;min-height:22px;padding:8px}
+.reset-flow{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .3s;display:flex;align-items:flex-end;justify-content:center}
+.reset-flow.on{opacity:1;pointer-events:auto}
+.reset-panel{width:100%;max-width:560px;background:var(--surf);color:var(--ink);border-radius:30px 30px 0 0;padding:12px 22px calc(28px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .5s var(--e);box-shadow:0 -12px 50px rgba(0,0,0,.18)}
+.reset-flow.on .reset-panel{transform:none}
+.reset-grab{width:42px;height:5px;border-radius:8px;background:var(--mut);opacity:.4;margin:0 auto 18px}
+.reset-icon{width:62px;height:62px;border-radius:20px;background:color-mix(in srgb,#c49a43 18%,transparent);color:#b58a35;display:grid;place-items:center;margin:4px auto 14px}
+.reset-icon svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.8}
+.reset-panel h3{text-align:center;margin:0 0 8px;font-size:21px}.reset-panel p{text-align:center;color:var(--mut);line-height:1.8;font-size:14px}
+.reset-panel input{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:15px Tajawal;text-align:left;direction:ltr;margin:8px 0 12px}
+@media(min-width:560px){.reset-panel{border-radius:30px;margin-bottom:12px}}
+
 </style>
 </head>
 <body>
@@ -326,7 +369,7 @@ mark{background:#ffe14d;color:#2a2000;border-radius:4px;padding:0 2px}
 <button data-t="0"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>الرئيسية</button>
 <button data-t="1"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg>الأذكار</button>
 <button data-t="2"><svg class="i" viewBox="0 0 24 24"><path d="M2 5.5C4 4.5 8 4 12 6.5c4-2.500 8-2 10-1V19c-2-1-6-1.500-10 1-4-2.500-8-2-10-1zM12 6.5V20"/></svg>القرآن</button>
-<button data-t="3"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>المفضلة</button></nav>
+<button data-t="3"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>المزيد</button></nav>
 <div class="layer" id="ly"><div class="bar gl sc"><button class="ib" data-bk aria-label="رجوع"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><b id="lt" style="opacity:1"></b><span style="width:40px"></span></div><div class="lb" id="lb"></div></div><div class="layer" id="ly2"><div class="bar gl sc"><button class="ib" data-bk aria-label="رجوع"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><b id="lt2" style="opacity:1"></b><span style="width:40px"></span></div><div class="lb" id="lb2"></div></div>
 <div class="layer top" id="al"><div class="bar gl sc"><button class="ib" data-bk aria-label="رجوع"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><b style="opacity:1">جميع الأحاديث</b><span style="width:40px"></span></div><div class="lb" id="alb"><div class="srch2"><svg class="i" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3"/></svg><input id="hq" type="text" inputmode="search" placeholder="ابحث بكلمة أو جملة…" autocomplete="off" enterkeyhint="search"><button id="hx" aria-label="مسح"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="chips2" id="hch"></div><p class="hint2" id="hin" style="margin:0 20px 10px"></p><div class="hgrid" id="hg"></div></div></div>
 <div class="layer qr" id="qy"><div class="bar gl sc"><button class="ib" data-bk aria-label="رجوع"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><b id="qt" style="opacity:1"></b><button class="sp" data-qs aria-label="ضبط القرآن"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>ضبط</button></div><div class="lb" id="qb"></div><div class="qrec" id="qrec"><canvas id="qwv" width="220" height="72"></canvas><div class="qri"><b id="qrs"></b><small id="qrp"></small></div><button class="pill ghost" id="qhint">تلميح</button><button class="pill big" id="qstop">إيقاف</button></div>
@@ -366,6 +409,9 @@ mark{background:#ffe14d;color:#2a2000;border-radius:4px;padding:0 2px}
 <div class="pvw"><img id="pv" alt="صورة الحديث"></div><div id="tools"></div>
 <div class="sb" style="margin-top:14px"><button class="pill big" id="go"></button><div class="two"><button class="pill ghost" id="rn">تصميم عشوائي ✨</button><button class="pill ghost" id="cp">نسخ النص</button></div></div>
 <p class="hint">اضغط مطولاً على الصورة لحفظها</p></div>
+
+<div class="reset-flow" id="resetFlow" aria-live="polite"><div class="reset-panel"><div class="reset-grab"></div><div class="reset-icon"><svg viewBox="0 0 24 24"><path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M15 3v4"/></svg></div><h3 id="resetTitle">إعادة تعيين كلمة المرور</h3><p id="resetDesc">اكتب بريدك الإلكتروني وسنرسل رابطاً آمناً لإعادة تعيين كلمة المرور.</p><input id="resetEmail" type="email" autocomplete="email" placeholder="name@example.com"><div class="studio-status" id="resetStatus"></div><button class="pill big" id="resetSend" style="width:100%;justify-content:center">إرسال رابط التأكيد</button><button class="pill ghost" id="resetClose" style="width:100%;justify-content:center;margin-top:8px">إغلاق</button></div></div>
+<div class="studio-screen" id="studio"><div class="studio-head"><button id="studioBack">إغلاق</button><b id="studioTitle">الاستوديو</b><button id="studioSave">حفظ</button></div><div class="studio-body" id="studioBody"></div></div>
 <div class="toast" id="ts"></div>
 <div class="gate" id="gate" aria-live="polite"><div class="gc" id="gchk"><img class="gi" src="icon-512.png" alt=""><div class="gsp"></div><h2>جاري تسجيل الدخول…</h2><p class="gs">نتأكد من حسابك، لحظات</p></div><div class="gc" id="gmain" hidden></div></div>
 <div class="wl" id="wl"><div class="wc"><img class="wi" src="icon-512.png" alt="أحاديث النبي"><h1>نرحب بك في تطبيق أحاديث النبي</h1><p>رحلة هادئة مع كلمات النبي ﷺ: تصفّح الأحاديث الشريفة، واحفظ ما يعجبك في المفضلة، وشاركه بصورة جميلة بخط الرقعة.</p><button class="wb" id="wnx">متابعة</button></div>
@@ -533,7 +579,7 @@ document.querySelectorAll(".page").forEach((p,i)=>p.onscroll=()=>{if(i==tab)$("b
 }
 function favPage(){$("p3").innerHTML=`<h2 class="lt">المفضلة</h2>`+(favs.length?`<div class="list">${favs.map((f,k)=>card(f,k,1)).join("")}</div>`:`<div class="empty">لا توجد أحاديث مفضلة بعد.<br>اضغط على القلب لحفظ ما يعجبك.</div>`)}
 const TT=["أحاديث النبي ﷺ","الأذكار","القرآن الكريم","المفضلة"];
-function go(t){tab=t;document.querySelectorAll(".page").forEach((p,i)=>p.style.transform=`translateX(${(t-i)*100}%)`);$("ind").style.transform=`translateX(${-t*100}%)`;document.querySelectorAll("nav button").forEach((b,i)=>b.classList.toggle("on",i==t));$("bt").textContent=TT[t];$("bar").classList.toggle("sc",$("p"+t).scrollTop>40);if(t==3)favPage()}
+function go(t){tab=t;document.querySelectorAll(".page").forEach((p,i)=>p.style.transform=`translateX(${(t-i)*100}%)`);$("ind").style.transform=`translateX(${-t*100}%)`;document.querySelectorAll("nav button").forEach((b,i)=>b.classList.toggle("on",i==t));$("bt").textContent=TT[t];$("bar").classList.toggle("sc",$("p"+t).scrollTop>40);if(t==3)renderMore()}
 function layer(n,title,html){$("lt"+S(n)).textContent=title;$("lb"+S(n)).innerHTML=html;$("lb"+S(n)).scrollTop=0;$("ly"+S(n)).classList.add("on")}
 async function openBook(k){const b=BK.find(x=>x.k==k);cur=b;layer(1,b.n,spin);
 try{let m=SC[b.ed];if(!m){const f=await full(b);if(f)m=SC[b.ed]=f.metadata.section||{};else{const d=await jget("/editions/"+b.ed+"/sections/1");m=SC[b.ed]=d.metadata.section||{}}}
@@ -932,7 +978,7 @@ if(t.closest("[data-acct]")){renderAcct();return sheet("aus")}
 if(b=t.closest("[data-am]")){AM=b.dataset.am;return renderAcct()}
 if(t.closest("#ago"))return doAuth();
 if(t.closest("#agg")){if(nofb())return;try{await FB.google();acl();renderAcct()}catch(x){const r=$("aerr");if(r)r.textContent=aerr(x.code)}return}
-if(t.closest("#afg")){if(nofb())return;const em=$("ae").value.trim();if(!em)return $("aerr").textContent="اكتب بريدك أولاً ثم اضغط «نسيت كلمة المرور»";try{await FB.reset(em);$("aerr").textContent="";toast("أرسلنا رابط إعادة التعيين إلى بريدك")}catch(x){$("aerr").textContent=aerr(x.code)}return}
+if(t.closest("#afg")){if(nofb())return;openReset($("ae").value.trim());return}
 if(t.closest("#aout")){await FB.out();toast("تم تسجيل الخروج");return}
 if(t.closest("#asn")){setStat("جارٍ المزامنة…");try{await pull()}catch(x){setStat("تعذرت المزامنة")}return}
 if(t.closest("#adel")){if(!FBU||!confirm("حذف نسخة بياناتك من السحابة؟ تبقى بياناتك على هذا الجهاز."))return;try{await FB.del(FBU.uid);wl("syncUid","");toast("تم حذف بياناتك من السحابة")}catch(x){toast("تعذر الحذف")}}});
@@ -1006,7 +1052,7 @@ if(b=t.closest("[data-gm]")){GMODE=b.dataset.gm;return gShow("form")}
 if(t.closest("[data-gback]"))return gShow("choose");
 if(t.closest("#ggo"))return gAuth();
 if(t.closest("#ggg")){if(!window.FB)return gMsg("الخدمة غير متاحة الآن، تحقق من الإنترنت");gShow("chk");try{await FB.google();setTimeout(()=>{if(GST=="chk"&&FBU)gHide()},900)}catch(x){gShow("choose");gMsg(aerr(x.code))}return}
-if(t.closest("#gfg")){GE=$("ge").value.trim();if(!GE)return gMsg("اكتب بريدك أولاً ثم اضغط «نسيت كلمة المرور»");if(!window.FB)return gMsg("الخدمة غير متاحة الآن");try{await FB.reset(GE);gMsg("أرسلنا رابط إعادة التعيين إلى بريدك")}catch(x){gMsg(aerr(x.code))}return}
+if(t.closest("#gfg")){GE=$("ge").value.trim();if(!window.FB)return gMsg("الخدمة غير متاحة الآن");openReset(GE);return}
 if(t.closest("#gretry"))return location.reload();
 if(t.closest("#goff"))return gHide()});
 document.addEventListener("keydown",e=>{if(e.key=="Enter"&&(e.target.id=="ge"||e.target.id=="gp"||e.target.id=="gn"))gAuth()});
@@ -1028,6 +1074,93 @@ $("tools").addEventListener("input",e=>{if(e.target.id=="scr"){cfg.sh.sc=+e.targ
 $("rn").onclick=()=>{const s=cfg.sh,R=n=>Math.floor(Math.random()*n);s.th=R(THS.length);s.pat=R(4);s.font=R(3);SAVE();tools();paint()};
 apply();
 function hap(){try{if(navigator.vibrate){navigator.vibrate(8);return}const l=document.createElement("label");l.style.cssText="position:fixed;left:-99px;opacity:0;pointer-events:none";l.innerHTML='<input type="checkbox" switch>';document.body.appendChild(l);l.click();setTimeout(()=>l.remove(),60)}catch(e){}}
+
+/* المزيد والاستوديو المحلي: ملفات الفيديو تبقى على الجهاز ولا ترفع إلى Firebase */
+const studioEl=$("studio"),studioBody=$("studioBody");
+let activeStudioId=null,activeStudio=null,studioURL=null,studioImage=null,studioMode="video";
+const DBNAME="ahadith-local-studio",STORE="projects";
+function studioDB(){return new Promise((ok,no)=>{const r=indexedDB.open(DBNAME,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function studioPut(v){const d=await studioDB();return new Promise((ok,no)=>{const t=d.transaction(STORE,"readwrite");t.objectStore(STORE).put(v);t.oncomplete=()=>ok(true);t.onerror=()=>no(t.error)})}
+async function studioGet(id){const d=await studioDB();return new Promise((ok,no)=>{const r=d.transaction(STORE).objectStore(STORE).get(id);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function studioAll(){const d=await studioDB();return new Promise((ok,no)=>{const r=d.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>ok(r.result||[]);r.onerror=()=>no(r.error)})}
+async function studioDelete(id){const d=await studioDB();return new Promise((ok,no)=>{const t=d.transaction(STORE,"readwrite");t.objectStore(STORE).delete(id);t.oncomplete=()=>ok();t.onerror=()=>no(t.error)})}
+function studioOpen(){studioEl.classList.add("on");document.body.style.overflow="hidden"}
+function studioClose(){studioEl.classList.remove("on");document.body.style.overflow="";if(studioURL){URL.revokeObjectURL(studioURL);studioURL=null}if(studioImage){URL.revokeObjectURL(studioImage);studioImage=null}}
+function renderMore(){
+ $("p3").innerHTML=`<h2 class="lt">المزيد</h2><div class="more-hero"><h2>مساحتك الإبداعية</h2><p>احفظ ما تحب، واصنع محتوى دينياً بتصميمك الخاص</p></div>
+ <button class="more-card" id="moreFav"><span class="mi"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span><span><b>المفضلة</b><small>الأحاديث التي حفظتها</small></span></button>
+ <button class="more-card" id="openStudio"><span class="mi"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4l2 4h4l2-4M12 12v5m-2.5-2.5h5"/></svg></span><span><b>الاستوديو</b><small>فيديوهاتك ومشاريعك المحفوظة على الجهاز</small></span></button>
+ <button class="more-card" id="newStudio"><span class="mi"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span><b>إنشاء مشروع</b><small>فيديو ديني أو صورة دينية بتصميم أنيق</small></span></button>`;
+ $("moreFav").onclick=()=>{$("p3").innerHTML=`<button class="ib" id="backMore" style="margin:8px 16px">‹ رجوع للمزيد</button><h2 class="lt">المفضلة</h2>`+(favs.length?`<div class="list">${favs.map((f,k)=>card(f,k,1)).join("")}</div>`:`<div class="empty">لا توجد أحاديث مفضلة بعد.</div>`);$("backMore").onclick=renderMore};
+ $("openStudio").onclick=showStudioGallery;
+ $("newStudio").onclick=showCreateChoices;
+}
+function showCreateChoices(){
+ studioMode="choose";studioOpen();$("studioTitle").textContent="إنشاء مشروع";
+ studioBody.innerHTML=`<div class="more-hero"><h2>ابدأ مشروعك</h2><p>اختر نوع العمل الذي تريد إنشاءه</p></div>
+ <button class="more-card" id="createVideo"><span class="mi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></span><span><b>إنشاء فيديو ديني</b><small>أضف فيديو من جهازك ثم أضف النصوص والمؤثرات</small></span></button>
+ <button class="more-card" id="createImage"><span class="mi"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span><span><b>إنشاء صورة دينية</b><small>خلفية وصورة واقعية ونص بخط تختاره</small></span></button>`;
+ $("createVideo").onclick=()=>pickStudioFile("video");$("createImage").onclick=()=>pickStudioFile("image");
+}
+function pickStudioFile(kind){
+ const f=document.createElement("input");f.type="file";f.accept=kind=="video"?"video/*":"image/*";f.onchange=async()=>{const file=f.files&&f.files[0];if(!file)return;const id="st_"+Date.now();activeStudio={id,title:kind=="video"?"مشروع فيديو ديني":"صورة دينية",kind,blob:file,text:"",font:"Amiri",effect:"shadow",mute:false,created:Date.now()};activeStudioId=id;await studioPut(activeStudio);openStudioEditor(activeStudio)};f.click();
+}
+async function showStudioGallery(){
+ studioOpen();$("studioTitle").textContent="الاستوديو";const all=(await studioAll()).sort((a,b)=>b.created-a.created);
+ studioBody.innerHTML=`<div class="more-hero"><h2>الاستوديو</h2><p>المشاريع محفوظة محلياً على هذا الجهاز فقط، ولا تُرفع إلى Firebase</p></div>
+ <button class="pill studio-gold" id="galleryNew" style="width:100%;justify-content:center">＋ إنشاء مشروع جديد</button>
+ <h3 class="sh">مشاريعي</h3>${all.length?all.map(x=>`<div class="project-row"><div class="project-thumb">✦</div><div class="prmeta"><b>${escStudio(x.title||"مشروع جديد")}</b><small>${x.kind=="video"?"فيديو":"صورة"} · محفوظ على الجهاز</small></div><button class="sp" data-openproject="${x.id}">فتح</button></div>`).join(""):`<div class="empty">لا توجد مشاريع بعد.<br>ابدأ بإنشاء فيديو أو صورة دينية.</div>`}`;
+ $("galleryNew").onclick=showCreateChoices;
+ studioBody.querySelectorAll("[data-openproject]").forEach(b=>b.onclick=async()=>{const p=await studioGet(b.dataset.openproject);if(p)openStudioEditor(p)});
+}
+function escStudio(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openStudioEditor(p){
+ activeStudio=p;activeStudioId=p.id;studioMode=p.kind;studioURL=URL.createObjectURL(p.blob);
+ $("studioTitle").textContent=p.kind=="video"?"محرر الفيديو":"محرر الصورة";
+ studioBody.innerHTML=`<div class="studio-preview" id="stPreview">${p.kind=="video"?`<video id="stVideo" src="${studioURL}" playsinline controls ${p.mute?"muted":""}></video>`:`<img id="stImage" src="${studioURL}" style="max-width:100%;max-height:46vh;object-fit:contain">`}<div class="studio-overlay" id="stOverlay">${escStudio(p.text||"")}</div>${p.asset?`<img class="studio-asset" id="stAssetPreview" src="${URL.createObjectURL(p.asset)}">`:""}</div>
+ <div class="studio-tools"><button class="studio-tool" data-tool="text"><svg viewBox="0 0 24 24"><path d="M4 6V4h16v2M12 4v16M8 20h8"/></svg>النص</button><button class="studio-tool" data-tool="font"><svg viewBox="0 0 24 24"><path d="M4 19L10 5h4l6 14M7 13h10"/></svg>الخط</button><button class="studio-tool" data-tool="effect"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></svg>المؤثرات</button><button class="studio-tool" data-tool="asset"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg>عناصر</button><button class="studio-tool" data-tool="hadith"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h11M4 20h8"/></svg>استيراد حديث</button><button class="studio-tool" data-tool="mute"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4zM17 9l5 6m0-6l-5 6"/></svg>${p.mute?"الصوت مكتوم":"كتم الصوت"}</button></div>
+ <div id="studioOptions"></div>
+ ${p.kind=="video"?`<div class="studio-field"><label>إعداد التصدير</label><b>720p ثابتة · توازن بين الجودة وخفة الأداء</b><p class="hint">سيتم تصدير الفيديو بمقاس 720p ومعدل 30 إطاراً في الثانية حسب دعم المتصفح.</p></div>`:`<div class="studio-field"><label>تصدير الصورة</label><b>جودة عالية مناسبة للمشاركة</b></div>`}
+ <div class="studio-actions"><button class="pill studio-gold" id="studioExport">تصدير ${p.kind=="video"?"الفيديو":"الصورة"}</button><button class="pill ghost" id="studioKeep">حفظ التعديلات</button></div><div class="studio-status" id="studioStatus"></div>`;
+ $("studioSave").onclick=saveStudioEdits;$("studioKeep").onclick=saveStudioEdits;
+ studioBody.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>studioTool(b.dataset.tool));
+ $("studioExport").onclick=exportStudio;
+}
+async function saveStudioEdits(){if(!activeStudio)return;await studioPut(activeStudio);studioStatus("تم حفظ التعديلات على هذا الجهاز")}
+function studioStatus(t){const e=$("studioStatus");if(e)e.textContent=t}
+function studioTool(k){
+ const o=$("studioOptions");if(!o)return;
+ if(k=="text"){o.innerHTML=`<div class="studio-field"><label>النص الذي يظهر على العمل</label><textarea id="stText" rows="3" placeholder="اكتب نصك هنا...">${escStudio(activeStudio.text||"")}</textarea><label>حجم النص</label><input id="stSize" type="range" min="18" max="54" value="${activeStudio.size||30}"></div>`;$("stText").oninput=e=>{activeStudio.text=e.target.value;$("stOverlay").textContent=e.target.value};$("stSize").oninput=e=>{activeStudio.size=+e.target.value;$("stOverlay").style.fontSize=e.target.value+"px"}}
+ if(k=="font"){o.innerHTML=`<div class="studio-field"><label>نوع الخط</label><select id="stFont"><option value="Amiri">أميري</option><option value="Aref Ruqaa">رقعة</option><option value="Tajawal">تجوال</option><option value="Reem Kufi">ريم كوفي</option></select></div>`;$("stFont").value=activeStudio.font||"Amiri";$("stFont").onchange=e=>{activeStudio.font=e.target.value;$("stOverlay").style.fontFamily='"'+e.target.value+'",serif'}}
+ if(k=="effect"){o.innerHTML=`<div class="studio-field"><label>مظهر النص</label><select id="stEffect"><option value="shadow">ظل سينمائي ناعم</option><option value="glass">زجاجي شفاف</option><option value="gold">ذهبي هادئ</option><option value="rise">ظهور صاعد</option><option value="fade">تلاشي ناعم</option><option value="plain">بسيط</option></select></div>`;$("stEffect").value=activeStudio.effect||"shadow";$("stEffect").onchange=e=>{activeStudio.effect=e.target.value;applyStudioEffect()};applyStudioEffect()}
+ if(k=="asset"){o.innerHTML=`<div class="studio-field"><label>إضافة عنصر واقعي من جهازك (مثل القمر أو السماء أو منظر طبيعي)</label><input id="stAsset" type="file" accept="image/*"><p class="hint">اختر صورة حقيقية من جهازك لتظهر كطبقة فوق الفيديو أو الصورة.</p></div>`;$("stAsset").onchange=async e=>{const f=e.target.files[0];if(!f)return;activeStudio.asset= f;let old=$("stAssetPreview");if(old)old.remove();const au=URL.createObjectURL(f);const im=document.createElement("img");im.id="stAssetPreview";im.className="studio-asset";im.src=au;$("stPreview").appendChild(im);await studioPut(activeStudio);studioStatus("تم حفظ العنصر محلياً")}}
+ if(k=="hadith"){o.innerHTML=`<div class="studio-field"><label>اختر حديثاً لإضافته إلى التصميم</label><select id="stHadith"><option value="">اختر الحديث</option>${H0.map((h,i)=>`<option value="${i}">${escStudio(h[0])}</option>`).join("")}</select><button class="pill big" id="useHadith" style="width:100%;justify-content:center;margin-top:10px">إضافة الحديث إلى النص</button></div>`;$("useHadith").onclick=()=>{const h=H0[+$("stHadith").value];if(!h)return;activeStudio.text=h[0];$("stOverlay").textContent=h[0];studioTool("text")}}
+ if(k=="mute"&&activeStudio.kind=="video"){activeStudio.mute=!activeStudio.mute;const v=$("stVideo");if(v)v.muted=activeStudio.mute;studioTool("mute")}
+}
+function applyStudioEffect(){const e=$("stOverlay");if(!e)return;const k=activeStudio.effect;e.style.background=k=="glass"?"rgba(255,255,255,.16)": "transparent";e.style.backdropFilter=k=="glass"?"blur(9px)":"none";e.style.borderRadius=k=="glass"?"18px":"0";e.style.color=k=="gold"?"#f0d58d":"#fff";e.style.textShadow=k=="plain"?"none":"0 2px 12px #000";e.style.animation=k=="rise"?"studioRise 1.1s ease both":k=="fade"?"studioFade 1.4s ease both":"none"}
+async function exportStudio(){
+ if(!activeStudio)return;
+ if(activeStudio.kind=="image"){const im=$("stImage"),c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");x.fillStyle="#10251d";x.fillRect(0,0,c.width,c.height);const ratio=Math.min(c.width/im.naturalWidth,c.height/im.naturalHeight);const w=im.naturalWidth*ratio,h=im.naturalHeight*ratio;x.drawImage(im,(c.width-w)/2,(c.height-h)/2,w,h);if(activeStudio.asset){try{const ai=await createImageBitmap(activeStudio.asset);x.drawImage(ai,80,80,360,360*ai.height/ai.width)}catch(e){}}drawStudioText(x,c.width,c.height);c.toBlob(b=>downloadStudio(b,"hadith-design.png"),"image/png");return}
+ const v=$("stVideo");if(!v||!v.videoWidth)return studioStatus("شغّل الفيديو للحظة ثم أعد التصدير");
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return studioStatus("التصدير غير مدعوم في هذا المتصفح؛ جرّب متصفحاً حديثاً");
+ const landscape=v.videoWidth>v.videoHeight,w=landscape?1280:720,h=landscape?720:1280,c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");
+ const stream=c.captureStream(30);if(!activeStudio.mute){try{const src=v.captureStream?v.captureStream():v.mozCaptureStream();src.getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){}}
+ let mime="video/webm;codecs=vp9";if(!MediaRecorder.isTypeSupported(mime))mime="video/webm;codecs=vp8";if(!MediaRecorder.isTypeSupported(mime))mime="video/webm";
+ let rec;try{rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000})}catch(e){return studioStatus("تعذر بدء التصدير على هذا الجهاز")}
+ const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{downloadStudio(new Blob(chunks,{type:mime}),"hadith-video-720p.webm");stream.getTracks().forEach(t=>t.stop());studioStatus("اكتمل التصدير بجودة 720p")};
+ const old=v.currentTime;v.pause();v.currentTime=0;await new Promise(r=>v.onseeked=r);rec.start();const draw=async()=>{if(rec.state!="recording")return;x.fillStyle="#000";x.fillRect(0,0,w,h);const scale=Math.min(w/v.videoWidth,h/v.videoHeight),dw=v.videoWidth*scale,dh=v.videoHeight*scale;x.drawImage(v,(w-dw)/2,(h-dh)/2,dw,dh);if(activeStudio.asset){try{const ai=await createImageBitmap(activeStudio.asset);const aw=w*.34,ah=aw*ai.height/ai.width;x.drawImage(ai,w*.08,h*.08,aw,Math.min(ah,h*.34))}catch(e){}}drawStudioText(x,w,h);if(!v.paused&&!v.ended)requestAnimationFrame(draw);else if(rec.state=="recording")rec.stop()};v.muted=!!activeStudio.mute;await v.play();requestAnimationFrame(draw);studioStatus("جارٍ تصدير الفيديو… لا تغلق الاستوديو حتى يكتمل");v.onended=()=>{if(rec.state=="recording")rec.stop();v.currentTime=old};
+}
+function drawStudioText(x,w,h){if(!activeStudio.text)return;x.save();const t=$("stVideo")?.currentTime||0;let alpha=1,shift=0;if(activeStudio.effect=="fade")alpha=Math.min(1,t/1.4);if(activeStudio.effect=="rise")shift=(1-Math.min(1,t/1.1))*70;x.globalAlpha=alpha;x.textAlign="center";x.textBaseline="middle";x.fillStyle=activeStudio.effect=="gold"?"#f0d58d":"#fff";x.font=`${activeStudio.size||42}px "${activeStudio.font||"Amiri"}"`;x.shadowColor="#000";x.shadowBlur=14;x.shadowOffsetY=3;const words=activeStudio.text.split("\n");if(activeStudio.effect=="glass"){const boxY=h*.72-words.length*(activeStudio.size||42)*.85;x.fillStyle="rgba(255,255,255,.17)";x.fillRect(w*.08,boxY-24,w*.84,words.length*(activeStudio.size||42)*1.5+48);x.fillStyle="#fff"}words.forEach((line,i)=>x.fillText(line,w/2,h*.72+shift+(i-(words.length-1)/2)*((activeStudio.size||42)*1.5),w*.82));x.restore()}
+function downloadStudio(blob,name){if(!blob)return;const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+$("studioBack").onclick=()=>{studioClose();showStudioGallery()};$("studioSave").onclick=saveStudioEdits;
+$("resetClose").onclick=()=>{$("resetFlow").classList.remove("on")};
+function openReset(email){$("resetEmail").value=email||"";$("resetStatus").textContent="";$("resetTitle").textContent="إعادة تعيين كلمة المرور";$("resetDesc").textContent="أدخل بريدك الإلكتروني وسنرسل رابطاً آمناً. افتح البريد واتبع الرابط لاختيار كلمة مرور جديدة.";$("resetFlow").classList.add("on");setTimeout(()=>$("resetEmail").focus(),250)}
+$("resetSend").onclick=async()=>{const em=$("resetEmail").value.trim();if(!em||!em.includes("@")){$("resetStatus").textContent="تحقق من كتابة البريد الإلكتروني بشكل صحيح";return}if(!window.FB){$("resetStatus").textContent="الخدمة غير متاحة الآن، تحقق من اتصال الإنترنت";return}
+ $("resetSend").disabled=true;$("resetStatus").textContent="جاري إرسال رابط التأكيد إلى بريدك…";
+ try{await FB.reset(em);$("resetTitle").textContent="تم إرسال الرابط";$("resetDesc").textContent="افتح بريدك الإلكتروني وتحقق من الرسالة، ثم اضغط الرابط لتعيين كلمة مرور جديدة."; $("resetStatus").textContent="إذا لم تجد الرسالة، تحقق من مجلد الرسائل غير المرغوب فيها."; $("resetSend").textContent="تم الإرسال";}catch(e){$("resetStatus").textContent=aerr(e.code);$("resetSend").disabled=false}
+};
+$("resetFlow").addEventListener("click",e=>{if(e.target===$("resetFlow"))$("resetFlow").classList.remove("on")});
+
 </script>
 </body>
 </html>
