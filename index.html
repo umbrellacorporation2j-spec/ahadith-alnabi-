@@ -245,7 +245,11 @@ body{touch-action:manipulation;-webkit-text-size-adjust:100%;overscroll-behavior
 .qrec.on{display:flex;animation:up .4s var(--e)}
 .qrec canvas{width:64px;height:34px;flex:none}.qri{flex:1;min-width:0}.qri b{display:block;font-size:14px}.qri small{opacity:.8;font-size:12px}
 .qrec .pill{padding:8px 12px;font-size:13px}
-.w.rec{background:#ffe14d;color:#2a2000;border-radius:6px;box-shadow:0 0 0 3px #ffe14d}
+#qb .w{background-image:linear-gradient(#ffe14d,#ffe14d);background-repeat:no-repeat;background-position:right center;background-size:0% 100%;border-radius:6px;box-shadow:0 0 0 0 #ffe14d00;transition:background-size .5s cubic-bezier(.22,.8,.3,1),box-shadow .5s ease,color .35s ease,text-shadow .4s ease}
+.w.rec{background-size:100% 100%!important;color:#2a2000;box-shadow:0 0 0 3px #ffe14d;animation:wpop .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes wpop{0%{transform:scale(1)}45%{transform:scale(1.08)}100%{transform:scale(1)}}
+#qb .w{display:inline-block}
+@media (prefers-reduced-motion:reduce){#qb .w{transition:none}.w.rec{animation:none}}
 .w.hid{color:transparent!important;text-shadow:0 0 10px var(--qk)}
 .v.out{opacity:.22}
 #qb{padding-bottom:calc(170px + var(--sb))}
@@ -845,7 +849,9 @@ if(qpos>=qrng[1])roundDone()}
 function roundDone(){if(qmode=="memo"&&qround+1<qtot){qround++;setTimeout(()=>{if(!qact)return;QS=[];QS0=[];QP=[];qp0=qpos=qrng[0];QW.forEach((w,i)=>{if(i>=qrng[0]&&i<qrng[1]){w.el.classList.remove("rec","bad");if(qhide)w.el.classList.add("hid")}});upPanel();try{qrc&&qrc.stop()}catch(e){}},700);return}
 if(qmode=="memo"){setTimeout(()=>stopSes("ما شاء الله! أتممت "+ar(qtot)+" تكرارات ✓",true),600);return}
 setTimeout(()=>{if(qact)finishRecite()},350)}
-function srStart(){const r=qrc=new SRC();r.lang="ar-SA";r.continuous=true;r.interimResults=true;r.maxAlternatives=3;
+var QLOCAL=null;
+async function srLocalReady(){if(QLOCAL!==null)return QLOCAL;QLOCAL=false;try{if(SRC&&SRC.available){const o={langs:["ar-SA"],processLocally:true};let st=await SRC.available(o);if(st=="downloadable"||st=="downloading"){toast("جارٍ تنزيل حزمة الصوت العربية للعمل بدون إنترنت…");await SRC.install(o);st=await SRC.available(o)}QLOCAL=st=="available"}}catch(e){QLOCAL=false}return QLOCAL}
+function srStart(){const r=qrc=new SRC();r.lang="ar-SA";if(QLOCAL&&"processLocally" in r)r.processLocally=true;r.continuous=true;r.interimResults=true;r.maxAlternatives=3;
 r.onresult=e=>{qlevel=1;let best=null;for(let a=0;a<3;a++){let tr="",any=a==0;for(let i=0;i<e.results.length;i++){const al=e.results[i][a];if(al){any=true;tr+=al.transcript+" "}else tr+=e.results[i][0].transcript+" "}
 if(!any)continue;const T=tr.split(/\s+/).map(tk).filter(t=>t.n),R=engine(T);let c=0;for(let i=qrng[0];i<qrng[1];i++)if(R.S[i]&&R.S[i]!==QS0[i])c++;if(!best||c>best.c)best={R,c}}
 if(best)applyR(best.R)};
@@ -859,7 +865,7 @@ function startSes(mode,rng){if(mode=="recite"&&!SRC){toast("التعرف على 
 stopSes();buildW();if(!QW.length)return;qmode=mode;qrng=rng||[0,QW.length];qp0=qpos=mode=="memo"?qrng[0]:-1;QS=[];QS0=[];QP=[];qround=0;qact=true;
 $("qrec").classList.add("on");$("qy").classList.add("rec-on");$("mic").classList.add("live");
 QW.forEach((w,i)=>{const inr=i>=qrng[0]&&i<qrng[1];w.el.classList.remove("rec","hid","bad");w.el.closest(".v").classList.toggle("out",mode=="memo"&&!inr);if(mode=="memo"&&inr&&qhide)w.el.classList.add("hid")});
-upPanel();if(SRC)srStart();else toast("بدون ميكروفون: استخدم زر «تلميح» لكشف الكلمات");wave();
+upPanel();if(SRC){srLocalReady().then(ok=>{if(!qact)return;if(!ok&&!navigator.onLine){toast("التعرف بدون إنترنت غير مدعوم في هذا المتصفح، اتصل بالإنترنت");}srStart()})}else toast("بدون ميكروفون: استخدم زر «تلميح» لكشف الكلمات");wave();
 if(mode=="memo"){const f=QW[qrng[0]];f&&f.el.scrollIntoView({block:"center",behavior:"smooth"})}}
 function stopSes(msg,keep){const was=qact;qact=false;try{if(qrc){qrc.onend=null;qrc.stop()}}catch(e){}qrc=null;cancelAnimationFrame(qraf);$("qrec").classList.remove("on");$("qy").classList.remove("rec-on");$("mic").classList.remove("live");
 document.querySelectorAll("#qb .hid,#qb .out").forEach(e=>e.classList.remove("hid","out"));if(!keep&&was)document.querySelectorAll("#qb .rec,#qb .bad").forEach(e=>e.classList.remove("rec","bad"));if(msg)toast(msg)}
