@@ -1,5 +1,5 @@
-const V="ahadith-v28",DATA="ahadith-data";
-const SHELL=["./","index.html","offline.html","manifest.json","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png"];
+const V="ahadith-v29-atelier",DATA="ahadith-data";
+const SHELL=["./","index.html","premium.css","premium.js","offline.html","manifest.json","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("ahadith-v")&&x!=V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const put=(q,r)=>{if(r&&(r.ok||r.type=="opaque")){const cl=r.clone();caches.open(DATA).then(c=>c.put(q,cl))}return r};

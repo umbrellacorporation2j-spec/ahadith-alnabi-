@@ -629,6 +629,7 @@ button.zpick .ic{width:20px;height:20px;color:var(--mut)}
 .trbtns{display:flex;gap:10px;margin:0 16px 16px}
 .trbtns button{flex:1;padding:13px 4px;border-radius:16px;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);background:var(--surf);color:var(--ink);font:700 14px Tajawal,sans-serif;cursor:pointer}
 </style>
+<link rel="stylesheet" href="premium.css">
 </head>
 <body>
 <div class="app"><div class="orbs"><i></i><i></i><i></i></div>
@@ -2054,5 +2055,6 @@ $("rn").onclick=()=>{const s=cfg.sh,R=n=>Math.floor(Math.random()*n);s.th=R(THS.
 apply();
 function hap(){try{if(navigator.vibrate){navigator.vibrate(8);return}const l=document.createElement("label");l.style.cssText="position:fixed;left:-99px;opacity:0;pointer-events:none";l.innerHTML='<input type="checkbox" switch>';document.body.appendChild(l);l.click();setTimeout(()=>l.remove(),60)}catch(e){}}
 </script>
+<script src="premium.js" defer></script>
 </body>
 </html>
